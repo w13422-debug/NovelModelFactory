@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node/Vite
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local runtime data and credentials
+.dev-data/
+data/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.key
+*.pem
+.env
+.env.*
+
+# Build/runtime outputs
+.build-venv/
+build/
+dist/
+models/
+engines/
+
+# Local project-management material (not source)
+cases/
+evidence/
+exports/
+AGENTS.md
+HANDOFF*.md

@@ -1,0 +1,59 @@
+{
+  "schema": "model-factory-mf0-model-lock/v1",
+  "language": "zh-CN",
+  "capability": "book_atom_extraction",
+  "resolved_at": "2026-08-11T18:46:00+08:00",
+  "resolution_method": "git ls-remote <huggingface-repository> HEAD",
+  "default_candidate_id": "qwen25-7b-instruct",
+  "challenger_candidate_id": "qwen3-8b-nonthinking",
+  "candidates": [
+    {
+      "id": "qwen25-7b-instruct",
+      "role": "baseline_default",
+      "repository": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "thinking": "not_applicable",
+      "chat_template_kwargs": {}
+    },
+    {
+      "id": "qwen3-8b-nonthinking",
+      "role": "one_time_challenger",
+      "repository": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "thinking": "disabled",
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  ],
+  "toolchain": {
+    "llama_factory": {
+      "repository": "hiyouga/LLaMA-Factory",
+      "revision": "0bbe481e6e621527284d37f1e13a6b9556c303ec"
+    },
+    "llama_cpp": {
+      "repository": "ggml-org/llama.cpp",
+      "revision": "153d324bcf86d220b235ca010eeb11213f32b5d1"
+    },
+    "ms_swift_fallback": {
+      "repository": "modelscope/ms-swift",
+      "revision": "c1da149fff8cf3f33c1904f61089e9fa22abc92e"
+    },
+    "lighteval_sidecar": {
+      "repository": "huggingface/lighteval",
+      "revision": "64f4f5ae173626509fad6e477ca4ee56ebb26129"
+    }
+  },
+  "base_ab_runtime": {
+    "conversion": "hf_bf16_or_f16_to_gguf_f16_then_q4_k_m",
+    "quantization": "Q4_K_M",
+    "engine": "llama.cpp",
+    "context_size": 8192,
+    "max_output_tokens": 2048,
+    "sampling": {
+      "temperature": 0,
+      "top_p": 1,
+      "seed": 20260811
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "model-factory-mf0-selection-structure-policy/v1",
+  "state": "frozen",
+  "algorithm_id": "mf0-zh-novel-structure/v3",
+  "language": "zh-CN",
+  "body_policy": "exclude_before_first_reliable_chapter_and_known_tail_matter",
+  "chapter_policy": "reliable_monotonic_heading_sequence_only",
+  "fallback": "fail_closed",
+  "source_quality": {
+    "minimum_extension_a_count_for_ratio_check": 100,
+    "maximum_extension_a_share_of_chinese": 0.05,
+    "failure": "reject_as_probable_mojibake"
+  },
+  "epub_projection": {
+    "canonicalizer_id": "mf0-epub-spine-body/v2",
+    "reject_body_prefixes": [
+      "目录",
+      "Content",
+      "Contents"
+    ]
+  },
+  "forbidden_fallbacks": [
+    "whole_book_chapter",
+    "fixed_window_chapter",
+    "synthetic_preface_chapter",
+    "cross_chapter_tail_merge"
+  ],
+  "chunk_policy": {
+    "unit": "consecutive_nonempty_source_lines_within_one_chapter",
+    "target_codepoints": 2400,
+    "minimum_codepoints": 1200,
+    "maximum_codepoints": 3600,
+    "overlap_paragraphs": 0,
+    "exact_source_slice": true
+  },
+  "detectors": [
+    "markdown_numbered",
+    "markdown_bare_han",
+    "body_bracketed",
+    "reliable_alternate_title_prefix",
+    "plain_body_chapter_bridge"
+  ],
+  "exclusions": {
+    "chapter_tail_separator": "题外话 and later matter are excluded from the current chapter",
+    "raw_tail_headings": "fanwai/postface/appendix/final notices end the last body chapter",
+    "chunk_markers": [
+      "题外话",
+      "荣誉榜更新",
+      "求月票",
+      "团购群",
+      "棉花糖小说网",
+      "mianhuatang.cc",
+      "更多章节请查看尾部网址",
+      "阅读文字版",
+      "爬書網",
+      "爬书网"
+    ]
+  },
+  "provenance": {
+    "paragraph_and_chunk_spans": "Novel-Agent paragraph/chunker design adapted without hardcut or overlap",
+    "heading_patterns_and_sequence_parser": "zh-chapter-splitter 0.1.0 strong heading patterns and extract_seq",
+    "zh_chapter_splitter_repository": "https://github.com/felixchaos/zh-chapter-splitter",
+    "zh_chapter_splitter_revision": "d7e0dd0c008f19ba0e5e2fdcf7edb36ac8d3eecd",
+    "zh_chapter_splitter_license": "MIT",
+    "novel_agent_repository": "local-read-only-donor",
+    "novel_agent_revision": "a09844e4dd94c91cd86a8b923ffbfeed16e29068",
+    "novel_agent_modules": [
+      "backend/novelagent/corpus/importer/paragraphs.py",
+      "backend/novelagent/corpus/chunker.py"
+    ]
+  }
+}

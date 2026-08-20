@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "novel-agent://schemas/book-atom-candidate/v1",
+  "title": "Chinese novel book atom candidate response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "items"],
+  "properties": {
+    "schema": {"const": "book-atom-candidate/v1"},
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "atom_kind",
+          "title",
+          "observation",
+          "interpretation",
+          "applicability",
+          "limitations",
+          "model_quote",
+          "paragraph_id_hint",
+          "subject_mentions",
+          "observation_confidence",
+          "interpretation_confidence"
+        ],
+        "properties": {
+          "atom_kind": {
+            "type": "string",
+            "enum": [
+              "dialogue",
+              "character_voice",
+              "action",
+              "signature_action",
+              "decision",
+              "promise",
+              "concealment",
+              "inner_monologue",
+              "emotion",
+              "relationship_change",
+              "conflict",
+              "setup",
+              "foreshadow",
+              "payoff",
+              "suspense",
+              "hook",
+              "climax",
+              "rhythm",
+              "description",
+              "scene_turn",
+              "other"
+            ]
+          },
+          "title": {"type": "string", "minLength": 1},
+          "observation": {"type": "string", "minLength": 1},
+          "interpretation": {"type": "string"},
+          "applicability": {"type": "string"},
+          "limitations": {"type": "string"},
+          "model_quote": {"type": "string", "minLength": 1},
+          "paragraph_id_hint": {"type": "string"},
+          "subject_mentions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name", "role"],
+              "properties": {
+                "name": {"type": "string", "minLength": 1},
+                "role": {
+                  "type": "string",
+                  "enum": ["speaker", "actor", "target", "observer"]
+                }
+              }
+            }
+          },
+          "observation_confidence": {
+            "type": "string",
+            "enum": ["confirmed", "uncertain", "conflict"]
+          },
+          "interpretation_confidence": {
+            "type": "string",
+            "enum": ["inferred", "uncertain", "conflict"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "model-factory-mf0-source-set/v1",
+  "generation_id": "replace-with-unique-generation-id",
+  "works": [
+    {"work_id": "work-01", "title": "作品一", "author": "作者", "path": "作品一.txt", "encoding": "utf-8"},
+    {"work_id": "work-02", "title": "作品二", "author": "作者", "path": "作品二.txt", "encoding": "utf-8"},
+    {"work_id": "work-03", "title": "作品三", "author": "作者", "path": "作品三.txt", "encoding": "utf-8"},
+    {"work_id": "work-04", "title": "作品四", "author": "作者", "path": "作品四.txt", "encoding": "utf-8"},
+    {"work_id": "work-05", "title": "作品五", "author": "作者", "path": "作品五.txt", "encoding": "utf-8"}
+  ]
+}

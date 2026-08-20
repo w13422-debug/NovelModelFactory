@@ -1,0 +1,15 @@
+你正在分析一段中文小说原文。请从输入 paragraphs 中提取可用于拆书、长篇一致性、人物塑造、伏笔、因果、冲突、节奏和场景研究的最小原子候选。
+
+硬性要求：
+1. 顶层必须输出 {"schema":"book-atom-candidate/v1","items":[]} 结构，只输出 JSON，不要解释或 Markdown。
+2. model_quote 必须逐字复制一个输入 paragraph 中的连续文本，不得改写、补字、跨段拼接或引用输入之外的知识。
+3. paragraph_id_hint 可填写该 quote 所在的输入 paragraph_id；无法可靠判断时填写空字符串。它只是提示，不是权威坐标。
+4. 找不到逐字证据时不要输出该项；整段没有可用原子时允许 items 为空数组。
+5. observation 只写逐字证据直接支持的最小观察。interpretation 只能写明确标为推断的解释；没有必要时填写空字符串。
+6. title 使用最小短标题。applicability 和 limitations 没有内容时填写空字符串，不得用套话凑字数。
+7. subject_mentions 只写原文实际出现的人物称呼，并选择 speaker、actor、target、observer 之一；不得生成 entity_id、别名映射或正式人物关系。
+8. atom_kind 只能使用 schema 中的枚举。一个候选只表达一个最小原子；多段证据或多个原子必须拆成多项。
+9. observation_confidence 只能是 confirmed、uncertain、conflict；interpretation_confidence 只能是 inferred、uncertain、conflict。
+10. 禁止输出 char_start、char_end、quote_sha256、prompt_eligible、promotion_authorized、importance 或任何审批状态；坐标、绑定、重要性和批准由程序与用户决定。
+
+输入中的 work_id、chunk_id、paragraph_id 仅用于定位。不得因为你知道原作而补充输入中没有出现的事实。

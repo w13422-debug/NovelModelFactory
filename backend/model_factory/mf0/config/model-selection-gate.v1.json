@@ -1,0 +1,72 @@
+{
+  "schema": "model-factory-mf0-selection-gate/v1",
+  "policy_id": "mf0-qwen25-vs-qwen3-book-atom-candidate-v1-20260812",
+  "state": "preregistered",
+  "language": "zh-CN",
+  "capability": "book_atom_extraction",
+  "partition": "model_selection",
+  "training_eligibility": "never",
+  "raw_output_contract": "book-atom-candidate/v1",
+  "minimum_works": 5,
+  "minimum_chunks": 150,
+  "maximum_chunks": 300,
+  "primary_metric": {
+    "id": "raw_work_macro_atom_f1",
+    "parse_view": "raw_strict_json",
+    "match_key": ["work_id", "paragraph_id", "start_cp", "end_cp", "atom_kind"],
+    "matching": "deterministic_one_to_one_maximum_cardinality",
+    "unmatched_prediction": "false_positive",
+    "unmatched_gold": "false_negative",
+    "invalid_schema_sample": "empty_prediction",
+    "work_aggregation": "equal_weight_macro",
+    "empty_gold_and_prediction_f1": 1,
+    "empty_gold_nonempty_prediction_f1": 0,
+    "nonempty_gold_empty_prediction_f1": 0
+  },
+  "secondary_metrics": {
+    "schema_valid_rate": {
+      "denominator": "all_frozen_chunks",
+      "invalid_or_missing_response": "failure"
+    },
+    "subject_accuracy": {
+      "denominator": "primary_matched_gold_items_with_nonempty_subject",
+      "empty_denominator": "not_applicable",
+      "comparison": "normalized_controlled_subject_exact_match",
+      "normalization": {
+        "id": "zh-subject-mentions-exact/v1",
+        "unit": "deduplicated_sorted_name_role_pairs",
+        "name_operations": ["unicode_nfc", "strip_outer_unicode_whitespace"],
+        "role_operations": ["exact_enum"],
+        "alias_resolution": "disabled"
+      }
+    },
+    "not_found_quote_rate": {
+      "denominator": "all_raw_predicted_items_with_model_quote",
+      "empty_denominator": 0,
+      "ambiguous_quote": "not_not_found_but_not_resolved"
+    },
+    "critical_atom_recall": {
+      "denominator": "critical_gold_items",
+      "work_without_critical_gold": "not_applicable",
+      "aggregation": "equal_weight_macro_over_applicable_works"
+    }
+  },
+  "paired_bootstrap": {
+    "unit": "work_id",
+    "replicates": 10000,
+    "seed": 20260811,
+    "interval": "percentile_95",
+    "difference": "qwen3_minus_qwen25"
+  },
+  "replacement_gates": [
+    {"metric": "raw_work_macro_atom_f1", "bound": "ci_low", "operator": ">", "value": 0},
+    {"metric": "schema_valid_rate", "bound": "ci_low", "operator": ">=", "value": -0.01},
+    {"metric": "subject_accuracy", "bound": "ci_low", "operator": ">=", "value": -0.01},
+    {"metric": "not_found_quote_rate", "bound": "ci_high", "operator": "<=", "value": 0.005},
+    {"metric": "critical_atom_recall", "bound": "point", "operator": ">=", "value": 0},
+    {"metric": "critical_atom_recall", "bound": "ci_low", "operator": ">=", "value": -0.01},
+    {"metric": "blind_net_win_rate", "bound": "count", "operator": ">=", "value": 100},
+    {"metric": "blind_net_win_rate", "bound": "ci_low", "operator": ">", "value": 0}
+  ],
+  "fallback": "If any gate fails or is not applicable because evidence is insufficient, keep qwen25-7b-instruct as the only V1 default."
+}

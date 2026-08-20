@@ -1,0 +1,41 @@
+{
+  "schema": "model-factory-mf0-selection-gold-policy/v1",
+  "state": "preregistered",
+  "language": "zh-CN",
+  "capability": "book_atom_extraction",
+  "partition": "model_selection",
+  "training_eligibility": "never",
+  "authority_kind": "human_local",
+  "record_contract": "book-atom-candidate/v1",
+  "record_items": "0..N",
+  "empty_record_requires_explicit_approval": true,
+  "binder": {
+    "version": "mf0-selection-gold-binder/v1",
+    "allowed_methods": ["exact_unique", "manual"],
+    "required_state": "resolved",
+    "coordinate_space": "decoded_source_unicode_codepoint_v1",
+    "quote_scope": "one_frozen_input_paragraph"
+  },
+  "importance": {
+    "values": ["critical", "normal"],
+    "default_critical_kinds": [
+      "decision",
+      "promise",
+      "concealment",
+      "setup",
+      "foreshadow",
+      "payoff",
+      "relationship_change",
+      "hook",
+      "climax"
+    ],
+    "normal_override_requires_reason": true
+  },
+  "freeze": {
+    "coverage": "every_selection_chunk_exactly_once",
+    "record_approval": "explicit_human_local",
+    "item_approval": "explicit_human_local_with_record_action",
+    "publish": "staging_validate_hash_nonreplace",
+    "forbidden_uses": ["train", "validation", "evaluation_test", "few_shot"]
+  }
+}

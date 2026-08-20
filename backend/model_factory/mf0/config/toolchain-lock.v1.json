@@ -1,0 +1,80 @@
+{
+  "schema": "model-factory-mf0-toolchain-lock/v1",
+  "language": "zh-CN",
+  "capability": "book_atom_extraction",
+  "platform": "linux",
+  "remote_root": "/root/autodl-tmp/novel-model-factory-v1",
+  "resolved_at": "2026-08-12T00:00:00+08:00",
+  "runtime": {
+    "python": {
+      "implementation": "CPython",
+      "major_minor": "3.11"
+    },
+    "cuda": {
+      "toolkit_major_minor": "12.4",
+      "torch_runtime_major_minor": "12.4"
+    },
+    "requirements_lock": {
+      "filename": "python-requirements.lock.txt",
+      "sha256": "d2212169c10890ff11b4802334fcdc3024f8f87894c07c0a71f36af717eee1ec",
+      "resolver": "uv==0.12.3",
+      "python_platform": "x86_64-manylinux_2_28",
+      "install_arguments": [
+        "--require-hashes"
+      ]
+    },
+    "required_packages": {
+      "torch": "2.6.0",
+      "torchvision": "0.21.0",
+      "torchaudio": "2.6.0",
+      "transformers": "4.57.1",
+      "datasets": "4.0.0",
+      "accelerate": "1.11.0",
+      "peft": "0.18.1",
+      "trl": "0.24.0",
+      "torchdata": "0.11.0",
+      "bitsandbytes": "0.45.5",
+      "cmake": "3.31.6"
+    }
+  },
+  "components": {
+    "llama_factory": {
+      "repository": "hiyouga/LLaMA-Factory",
+      "clone_url": "https://github.com/hiyouga/LLaMA-Factory.git",
+      "revision": "0bbe481e6e621527284d37f1e13a6b9556c303ec",
+      "action": "clone_clean_checkout_and_editable_install",
+      "pip_arguments": [
+        "--no-deps",
+        "--no-build-isolation",
+        "--editable"
+      ]
+    },
+    "llama_cpp": {
+      "repository": "ggml-org/llama.cpp",
+      "clone_url": "https://github.com/ggml-org/llama.cpp.git",
+      "revision": "153d324bcf86d220b235ca010eeb11213f32b5d1",
+      "action": "clone_clean_checkout_and_cmake_build",
+      "cmake_configure_arguments": [
+        "-DGGML_CUDA=ON",
+        "-DCMAKE_BUILD_TYPE=Release"
+      ],
+      "cmake_targets": [
+        "llama-cli",
+        "llama-server",
+        "llama-quantize"
+      ]
+    },
+    "ms_swift_fallback": {
+      "repository": "modelscope/ms-swift",
+      "clone_url": "https://github.com/modelscope/ms-swift.git",
+      "revision": "c1da149fff8cf3f33c1904f61089e9fa22abc92e",
+      "action": "record_only_not_installed"
+    },
+    "lighteval_sidecar": {
+      "repository": "huggingface/lighteval",
+      "clone_url": "https://github.com/huggingface/lighteval.git",
+      "revision": "64f4f5ae173626509fad6e477ca4ee56ebb26129",
+      "action": "record_only_not_installed"
+    }
+  }
+}
